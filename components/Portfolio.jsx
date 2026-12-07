@@ -4,10 +4,10 @@ import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
 import { profile, projects, skills, titles, contact } from "./data";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import Typewriter from "./Typewriter";
 // heavy background effects load after the page is interactive
 const CodeRain = dynamic(() => import("./CodeRain"), { ssr: false });
 const Bubbles = dynamic(() => import("./Bubbles"), { ssr: false });
+import Typewriter from "./Typewriter";
 
 const ease = [0.22, 1, 0.36, 1];
 const ACCENTS = [["Ice", "#8ec5e6"], ["Mint", "#8fd6b8"], ["Lilac", "#b5a6ee"], ["Peach", "#f2b69a"], ["Silver", "#c9d0d8"]];
@@ -20,7 +20,7 @@ const Reveal = ({ children, delay = 0, className = "" }) => (
 const Heading = ({ n, children }) => (
   <Reveal className="mb-10">
     <p className="font-mono text-sm tracking-widest text-accent-ink">{"// 0"}{n}</p>
-    <h2 className="font-display text-3xl md:text-4xl font-semibold mt-1">{children}</h2>
+    <h2 className="font-display text-4xl font-semibold tracking-tight mt-1 md:text-5xl">{children}</h2>
   </Reveal>
 );
 const TermBar = ({ label }) => (
@@ -173,7 +173,7 @@ export default function Portfolio() {
         <div className="relative z-10 mx-auto w-full max-w-5xl pb-16 pt-28">
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2, duration: 0.8 }} className="mb-6 font-mono text-lg md:text-xl"><span className="text-accent-ink">$ </span>hello, world. I’m</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.3 }}
-            className="font-display text-4xl font-bold leading-tight tracking-tight md:text-6xl">{profile.name}</motion.h1>
+            className="font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">{profile.name}</motion.h1>
           <motion.h2 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }}
             className="mt-4 min-h-[1.4em] font-display text-2xl font-medium md:text-4xl">
             <Typewriter phrases={titles} prompt={false} textClass="rgb-text" />
@@ -204,7 +204,7 @@ export default function Portfolio() {
                 <motion.article onMouseMove={glow} whileHover={{ y: -6 }} transition={{ duration: 0.35, ease }} className="card rounded-2xl border border-line bg-raised/70 p-8">
                   <TermBar label={`~/projects/${p.name.toLowerCase().replace(/\W+/g, "-")}.py`} />
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
+                    <h3 className="font-display text-3xl font-semibold tracking-tight">{p.name}</h3>
                     <span className="text-sm text-accent-ink">{p.role}</span>
                   </div>
                   <p className="mt-3 text-muted">{p.blurb}</p>
@@ -240,7 +240,7 @@ export default function Portfolio() {
               <Reveal key={group} delay={i * 0.08} className="h-full">
                 <div onMouseMove={glow} className="card h-full rounded-2xl border border-line bg-surface/70 p-6">
                   <TermBar label={`skills/${group.toLowerCase().replace(/\W+/g, "_")}.json`} />
-                  <h3 className="mb-4 font-display text-lg text-accent-ink">{group}</h3>
+                  <h3 className="mb-4 font-display text-xl text-accent-ink">{group}</h3>
                   <div className="flex flex-wrap gap-2">
                     {items.map((s) => (<motion.span key={s} whileHover={{ scale: 1.08, y: -2 }} className="cursor-default rounded-md bg-raised px-3 py-1.5 font-mono text-sm">{s}</motion.span>))}
                   </div>
@@ -253,7 +253,7 @@ export default function Portfolio() {
 
       <section id="contact" className="relative z-10 bg-surface/50 px-6 py-28 text-center">
         <Reveal>
-          <h2 className="font-display text-3xl font-semibold md:text-5xl">Let’s build something <span className="rgb-text">useful</span></h2>
+          <h2 className="font-display text-4xl font-semibold tracking-tight md:text-6xl">Let’s build something <span className="rgb-text">useful</span></h2>
           <p className="mx-auto mt-4 max-w-xl text-muted">{contact.line}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {contact.open.map((o) => (<span key={o} className="rounded-md border border-line bg-surface/60 px-3 py-1.5 font-mono text-sm text-accent-ink">{o}</span>))}

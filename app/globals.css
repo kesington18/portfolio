@@ -10,16 +10,16 @@
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
   --color-on-accent: #15181b;
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jb), ui-monospace, monospace;
-  --font-mono: var(--font-jb), ui-monospace, monospace;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-news), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-dmmono), ui-monospace, Menlo, Consolas, monospace;
 }
 
 /* Gray dark mode: soft charcoal, not black */
 :root, [data-theme="dark"] {
   --c-base: #212429; --c-surface: #2a2e34; --c-raised: #333840;
   --c-line: #444a53; --c-ink: #eceef1; --c-muted: #9fa6af;
-  --c-accent: #8ec5e6; --c-accent-ink: var(--c-accent);
+  --c-accent: #8fd6b8; --c-accent-ink: var(--c-accent);
 }
 /* Light mode: cool light gray */
 [data-theme="light"] {
@@ -29,16 +29,16 @@
 }
 
 @keyframes flow { to { background-position: 300% 0; } }
-@keyframes hue { to { filter: hue-rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0; } }
 
 html { scroll-behavior: smooth; }
-body { background: var(--c-base); color: var(--c-ink); font-family: var(--font-plex), sans-serif; -webkit-font-smoothing: antialiased; transition: background .5s, color .5s; }
+body { background: var(--c-base); color: var(--c-ink); font-family: var(--font-hanken), sans-serif; -webkit-font-smoothing: antialiased; transition: background .5s, color .5s; }
 ::selection { background: color-mix(in srgb, var(--c-accent) 40%, transparent); }
+.caret { animation: blink 1s steps(1) infinite; }
 
-/* RGB lighting */
-.rgb-text { background: linear-gradient(90deg, var(--c-accent-ink), color-mix(in srgb, var(--c-accent-ink) 55%, var(--c-ink)), var(--c-accent-ink)); background-size: 300% 100%; animation: flow var(--rgb-speed, 6s) linear infinite; }
+/* Glow effect: a slow single-colour shimmer */
+.rgb-text { background: linear-gradient(90deg, var(--c-accent-ink), color-mix(in srgb, var(--c-accent-ink) 55%, var(--c-ink)), var(--c-accent-ink)); background-size: 300% 100%; animation: flow var(--rgb-speed, 6s) linear infinite; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .rgb-bar { background: linear-gradient(90deg, var(--c-accent), color-mix(in srgb, var(--c-accent) 50%, var(--c-ink)), var(--c-accent)); background-size: 300% 100%; animation: flow var(--rgb-speed, 6s) linear infinite; }
-.rgb-text { -webkit-background-clip: text; background-clip: text; color: transparent; }
 [data-rgb="off"] .rgb-text { animation: none; background: none; color: var(--c-accent-ink); -webkit-text-fill-color: var(--c-accent-ink); }
 [data-rgb="off"] .rgb-bar { animation: none; background: var(--c-accent); }
 
@@ -56,6 +56,3 @@ body { background: var(--c-base); color: var(--c-ink); font-family: var(--font-p
 .card:hover::after { opacity: 1; }
 
 .spot { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--c-accent) 20%, transparent), transparent 65%); }
-
-@keyframes blink { 50% { opacity: 0; } }
-.caret { animation: blink 1s steps(1) infinite; }

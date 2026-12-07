@@ -1,8 +1,9 @@
-import { JetBrains_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Newsreader, Hanken_Grotesk, DM_Mono } from "next/font/google";
 import "./globals.css";
 
-const jb = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb", display: "swap" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
+const display = Newsreader({ subsets: ["latin"], variable: "--font-news", display: "swap" });
+const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dmmono", display: "swap" });
 
 // On Vercel this is your real domain, so share previews get absolute image URLs.
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
@@ -22,7 +23,7 @@ const boot = `try{var c=JSON.parse(localStorage.getItem("pf-cfg"));if(c&&c.theme
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" data-rgb="on" suppressHydrationWarning className={`${jb.variable} ${plex.variable}`}>
+    <html lang="en" data-theme="dark" data-rgb="on" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
       <body>{children}</body>
     </html>
