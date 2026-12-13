@@ -10,9 +10,9 @@
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
   --color-on-accent: #15181b;
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-news), Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-dmmono), ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, Menlo, Consolas, monospace;
 }
 
 /* Gray dark mode: soft charcoal, not black */
@@ -32,7 +32,7 @@
 @keyframes blink { 50% { opacity: 0; } }
 
 html { scroll-behavior: smooth; }
-body { background: var(--c-base); color: var(--c-ink); font-family: var(--font-hanken), sans-serif; -webkit-font-smoothing: antialiased; transition: background .5s, color .5s; }
+body { background: var(--c-base); color: var(--c-ink); font-family: var(--font-inter), sans-serif; -webkit-font-smoothing: antialiased; transition: background .5s, color .5s; }
 ::selection { background: color-mix(in srgb, var(--c-accent) 40%, transparent); }
 .caret { animation: blink 1s steps(1) infinite; }
 

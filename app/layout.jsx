@@ -1,9 +1,10 @@
-import { Newsreader, Hanken_Grotesk, DM_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Newsreader({ subsets: ["latin"], variable: "--font-news", display: "swap" });
-const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken", display: "swap" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dmmono", display: "swap" });
+// Fonts: Space Grotesk (headings), JetBrains Mono (code / terminal bits), Inter (body + navigation)
+const head = Space_Grotesk({ subsets: ["latin"], variable: "--font-head", display: "swap" });
+const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
 
 // On Vercel this is your real domain, so share previews get absolute image URLs.
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
@@ -23,7 +24,7 @@ const boot = `try{var c=JSON.parse(localStorage.getItem("pf-cfg"));if(c&&c.theme
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" data-rgb="on" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" data-theme="dark" data-rgb="on" suppressHydrationWarning className={`${head.variable} ${sans.variable} ${mono.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
       <body>{children}</body>
     </html>
