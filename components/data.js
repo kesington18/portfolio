@@ -21,19 +21,6 @@ export const profile = {
 
 export const projects = [
   {
-    name: "COMPSSA Hostel Hub",
-    role: "Sole backend engineer",
-    image: "/previews/compssa-hostel-hub.webp", imageW: 1600, imageH: 683,
-    blurb: "Hostel allocation platform for University of Lagos College of Medicine students (200–600 level). A separate React/Next.js team consumes the REST API I built.",
-    points: [
-      "Two-phase allocation engine: rule-based placement for 300–600L, random draw for 200L, with roommate pairs placed together and an automatic waitlist.",
-      "Role-based access (student vs admin), JWT auth, document verification with ImageKit storage, appeals, notifications and Excel/PDF reports.",
-      "Deployed on Pxxl with Neon PostgreSQL and Redis; 570 rooms imported to production.",
-    ],
-    stack: ["FastAPI", "SQLModel", "PostgreSQL", "Redis", "JWT", "Docker", "Neon"],
-    links: [{ label: "Live site", href: "https://compssa-hostel-hub.vercel.app/" }],
-  },
-  {
     name: "Noticeboard",
     role: "Engineer, Telegram ingestion, push notifications & deployment",
     image: "/previews/noticeboard.webp", imageW: 1600, imageH: 728,
@@ -45,6 +32,20 @@ export const projects = [
     ],
     stack: ["FastAPI", "Celery", "Redis", "PostgreSQL", "Telegram Bot API", "Web Push", "React"],
     links: [{ label: "Live app", href: "https://noticeboard-alpha.vercel.app/" }],
+  },
+  
+  {
+    name: "COMPSSA Hostel Hub",
+    role: "Sole backend engineer",
+    image: "/previews/compssa-hostel-hub.webp", imageW: 1600, imageH: 683,
+    blurb: "Hostel allocation platform for University of Lagos College of Medicine students (200–600 level). A separate React/Next.js team consumes the REST API I built.",
+    points: [
+      "Two-phase allocation engine: rule-based placement for 300–600L, random draw for 200L, with roommate pairs placed together and an automatic waitlist.",
+      "Role-based access (student vs admin), JWT auth, document verification with ImageKit storage, appeals, notifications and Excel/PDF reports.",
+      "Deployed on Pxxl with Neon PostgreSQL and Redis; 570 rooms imported to production.",
+    ],
+    stack: ["FastAPI", "SQLModel", "PostgreSQL", "Redis", "JWT", "Docker", "Neon"],
+    links: [{ label: "Live site", href: "https://compssa-hostel-hub.vercel.app/" }],
   },
 ];
 
